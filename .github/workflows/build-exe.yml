@@ -1,0 +1,33 @@
+name: Build DynOS Decomp EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          if (Test-Path requirements.txt) { pip install -r requirements.txt }
+          pip install pyinstaller
+
+      - name: Build single-file EXE
+        run: |
+          pyinstaller --onefile --windowed --name dynos-decomp --add-data "dynos-decomp.py;." dynos-decomp-gui.pyw
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynos-decomp-windows
+          path: dist/dynos-decomp.exe
