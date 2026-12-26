@@ -22,9 +22,15 @@ jobs:
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
           pip install pyinstaller
 
-      - name: Build single-file EXE
+      - name: Build folder-based EXE
         run: |
-          pyinstaller --onefile --windowed --name dynos-decomp --add-data "dynos-decomp.py;." dynos-decomp-gui.pyw
+          pyinstaller --onedir --windowed --name dynos-decomp --add-data "dynos-decomp.py;." dynos-decomp-gui.pyw
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynos-decomp-windows
+          path: dist/dynos-decomp/
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
